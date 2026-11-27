@@ -6,3 +6,5 @@ data/memory.json
 data/memory.local.json
 .vscode/
 .idea/
+.cache
+.cache-*

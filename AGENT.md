@@ -4,6 +4,8 @@
 
 Zodi es un asistente personal de escritorio tipo Jarvis para Windows que utiliza la **Gemini Live API** para conversación fluida y bidireccional por voz y texto en tiempo real.
 
+> Documentación completa del proyecto (arquitectura, estructura, módulos, plugins y limitaciones): [`docs/README.md`](docs/README.md).
+
 ```
 Zodi/
 ├── config/
@@ -57,7 +59,7 @@ Zodi/
 - `pc_control`: Abrir ejecutables de Windows, silenciar el sistema o ejecutar comandos seguros en PowerShell.
 - `obsidian`: Crear, leer y buscar notas Markdown en el Vault de Obsidian.
 - `weather`: Clima actual por ciudad con OpenWeatherMap o fallback a wttr.in.
-- `spotify`: Reproducir, pausar, cambiar canciones e identificar temas sonando mediante Spotipy.
+- `spotify`: Reproducir canciones o artistas, pausar, reanudar, cambiar de pista, ajustar el volumen e identificar el tema que suena mediante Spotipy.
 - `google_workspace`: Consultar correos de Gmail y consultar/crear eventos en Google Calendar.
 - `mobile`: Enviar notificaciones instantáneas al móvil vía ntfy.sh (app gratuita para Android), webhook a Tasker o comandos ADB directos.
 - `vision`: Adjuntar imágenes a la conversación.

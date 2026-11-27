@@ -33,18 +33,28 @@ class PluginManager:
 
     def get_gemini_tools(self) -> List[Any]:
         """
-        Retorna las funciones de los plugins activos en el formato
-        esperado por google-genai Client (o lista de funciones Python directamente).
+        Retorna las herramientas de los plugins activos en el formato
+        esperado por google-genai Client.
+
+        La clave del diccionario devuelto por `get_executors()` es el nombre
+        que verá Gemini. No se usa el nombre del método Python porque pueden
+        ser distintos (por ejemplo, `spotify_play` -> `self.play_music`).
         """
-        active_tools = []
+        declarations = []
         for name in self.active_plugins:
             plugin = self.plugins.get(name)
-            if plugin:
-                # Cada ejecutor puede pasarse directamente si tiene type hints y docstring,
-                # o pasamos las declaraciones dict.
-                for func_name, executor in plugin.get_executors().items():
-                    active_tools.append(executor)
-        return active_tools
+            if not plugin:
+                continue
+            for func_name, executor in plugin.get_executors().items():
+                declaration = types.FunctionDeclaration.from_callable_with_api_option(
+                    callable=executor,
+                    api_option="GEMINI_API",
+                    use_json_schema=True,
+                )
+                declaration.name = func_name
+                declarations.append(declaration)
+
+        return [types.Tool(function_declarations=declarations)] if declarations else []
 
     async def execute_tool_call(self, name: str, args: Dict[str, Any]) -> Any:
         """Ejecuta una función solicitada por Gemini y devuelve el resultado."""
