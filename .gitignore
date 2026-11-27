@@ -7,4 +7,5 @@ data/memory.local.json
 .vscode/
 .idea/
 .cache
-.cache-*.sf/
+.cache-*
+.sf/
